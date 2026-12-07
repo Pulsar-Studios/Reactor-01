@@ -32,6 +32,26 @@ class AVodkaCharacter : public ACharacter
 	UCameraComponent* FirstPersonCameraComponent;
 
 protected:
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
+	float DefaultFOV = 90.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
+	float SprintFOV = 105.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera")
+	float FOVInterpSpeed = 7.0f;
+	
+	bool IsSprinting = false;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+	float WalkSpeed = 600.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
+	float SprintSpeed = 1000.0f;
+	
+	UPROPERTY(EditAnywhere, Category = "Input")
+	UInputAction* SprintAction;
 
 	/** Jump Input Action */
 	UPROPERTY(EditAnywhere, Category ="Input")
@@ -51,9 +71,9 @@ protected:
 	
 public:
 	AVodkaCharacter();
-
+	virtual void Tick(float DeltaTime) override;
 protected:
-
+	
 	/** Called from Input Actions for movement input */
 	void MoveInput(const FInputActionValue& Value);
 
@@ -75,6 +95,12 @@ protected:
 	/** Handles jump end inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
+	
+	UFUNCTION(BlueprintCallable, Category = "Movement")
+	void StartSprint();
+	
+	UFUNCTION(BlueprintCallable, Category = "Movement")
+	void StopSprint();
 
 protected:
 
