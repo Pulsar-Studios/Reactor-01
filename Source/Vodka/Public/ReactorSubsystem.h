@@ -17,7 +17,7 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 public:	
 	
 	
-	// Read-onlys
+	// Read-onlys  
 	
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
 	float coreTemperature = 25.0f;
