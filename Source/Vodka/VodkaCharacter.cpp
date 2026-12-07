@@ -12,6 +12,8 @@
 
 AVodkaCharacter::AVodkaCharacter()
 {
+	PrimaryActorTick.bCanEverTick = true;
+	
 	// Set size for collision capsule
 	GetCapsuleComponent()->InitCapsuleSize(55.f, 96.0f);
 	
@@ -42,6 +44,17 @@ AVodkaCharacter::AVodkaCharacter()
 	// Configure character movement
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 	GetCharacterMovement()->AirControl = 0.5f;
+	
+	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
+
+void AVodkaCharacter::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	
+	float TargetFOV = IsSprinting ? SprintFOV : DefaultFOV;
+	float NewFOV = FMath::FInterpTo(FirstPersonCameraComponent->FieldOfView, TargetFOV, DeltaTime, FOVInterpSpeed);
+	FirstPersonCameraComponent->SetFieldOfView(NewFOV);
 }
 
 void AVodkaCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -59,6 +72,9 @@ void AVodkaCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 		// Looking/Aiming
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AVodkaCharacter::LookInput);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AVodkaCharacter::LookInput);
+		
+		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Started, this, &AVodkaCharacter::StartSprint);
+		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Completed, this, &AVodkaCharacter::StopSprint);
 	}
 	else
 	{
@@ -66,6 +82,17 @@ void AVodkaCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	}
 }
 
+void AVodkaCharacter::StartSprint()
+{
+	IsSprinting = true;
+	GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+}
+
+void AVodkaCharacter::StopSprint()
+{
+	IsSprinting = false;
+	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
 
 void AVodkaCharacter::MoveInput(const FInputActionValue& Value)
 {

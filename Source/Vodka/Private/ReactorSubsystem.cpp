@@ -24,6 +24,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	const float overheatAmount = FMath::Max(0.0f, coreTemperature - 600.0f);
 	const float coolingDeficit = FMath::Clamp(1.0f - coolantFlow, 0.0f, 1.0f);
 	
+	
 	const float gradualRunawayTarget = overheatAmount * 1.1f * coolingDeficit;
 
 	equilibriumTemperature = FMath::Clamp(
