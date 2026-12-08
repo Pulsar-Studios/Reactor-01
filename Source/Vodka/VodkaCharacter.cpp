@@ -209,14 +209,6 @@ void AVodkaCharacter::Interact()
 	}
 }
 
-void AVodkaCharacter::StopInteract()
-{
-	if (CurrentInteractable)
-	{
-		CurrentInteractable->StopInteract();
-	}
-}
-
 void AVodkaCharacter::Exit()
 {
 	UE_LOG(LogTemp, Error, TEXT("Pain"));
@@ -232,4 +224,13 @@ void AVodkaCharacter::Exit()
 	{
 		// TODO: Pause
 	}
+}
+
+void AVodkaCharacter::StopInteract()
+{
+	if (CurrentInteractable)
+	{
+		CurrentInteractable->StopInteract();
+	}
+	
 }
