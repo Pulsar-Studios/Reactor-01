@@ -22,6 +22,15 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
+	UFUNCTION(BlueprintImplementableEvent)
+	void Interact();
+	
+	UFUNCTION(BlueprintImplementableEvent)
+	void StopInteract();
+	
+	UFUNCTION(BlueprintImplementableEvent)
+	void ExitInteract();
+	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 };

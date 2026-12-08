@@ -78,6 +78,11 @@ void AVodkaCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 		
 		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Started, this, &AVodkaCharacter::StartSprint);
 		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Completed, this, &AVodkaCharacter::StopSprint);
+		
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &AVodkaCharacter::Interact);
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Completed, this, &AVodkaCharacter::StopInteract);
+		
+		EnhancedInputComponent->BindAction(ExitAction, ETriggerEvent::Triggered, this, &AVodkaCharacter::Exit);
 	}
 	else
 	{
@@ -99,6 +104,7 @@ void AVodkaCharacter::StopSprint()
 
 void AVodkaCharacter::MoveInput(const FInputActionValue& Value)
 {
+	if (IsInteracting) return;
 	// get the Vector2D move axis
 	FVector2D MovementVector = Value.Get<FVector2D>();
 
@@ -109,16 +115,18 @@ void AVodkaCharacter::MoveInput(const FInputActionValue& Value)
 
 void AVodkaCharacter::LookInput(const FInputActionValue& Value)
 {
+	if (IsInteracting) return;
 	// get the Vector2D look axis
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
 
 	// pass the axis values to the aim input
 	DoAim(LookAxisVector.X, LookAxisVector.Y);
-
 }
 
 void AVodkaCharacter::DoAim(float Yaw, float Pitch)
 {
+	if (IsInteracting) return;
+	
 	if (GetController())
 	{
 		// pass the rotation inputs
@@ -129,6 +137,7 @@ void AVodkaCharacter::DoAim(float Yaw, float Pitch)
 
 void AVodkaCharacter::DoMove(float Right, float Forward)
 {
+	if (IsInteracting) return;
 	if (GetController())
 	{
 		// pass the move inputs
@@ -139,12 +148,14 @@ void AVodkaCharacter::DoMove(float Right, float Forward)
 
 void AVodkaCharacter::DoJumpStart()
 {
+	if (IsInteracting) return;
 	// pass Jump to the character
 	Jump();
 }
 
 void AVodkaCharacter::DoJumpEnd()
 {
+	if (IsInteracting) return;
 	// pass StopJumping to the character
 	StopJumping();
 }
@@ -187,5 +198,38 @@ void AVodkaCharacter::CheckForInteractables()
 		}
 		
 		CurrentInteractable = HitInteractable;
+	}
+}
+
+void AVodkaCharacter::Interact()
+{
+	if (CurrentInteractable)
+	{
+		CurrentInteractable->Interact();
+	}
+}
+
+void AVodkaCharacter::StopInteract()
+{
+	if (CurrentInteractable)
+	{
+		CurrentInteractable->StopInteract();
+	}
+}
+
+void AVodkaCharacter::Exit()
+{
+	UE_LOG(LogTemp, Error, TEXT("Pain"));
+	if (IsInteracting)
+	{
+		IsInteracting = false;
+		if (CurrentInteractable)
+		{
+			CurrentInteractable->ExitInteract();
+		}
+	}
+	else
+	{
+		// TODO: Pause
 	}
 }
