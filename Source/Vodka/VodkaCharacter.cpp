@@ -232,5 +232,4 @@ void AVodkaCharacter::StopInteract()
 	{
 		CurrentInteractable->StopInteract();
 	}
-	
 }

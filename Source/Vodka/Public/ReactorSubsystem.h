@@ -48,22 +48,9 @@ public:
 	// Everything else
 private:
 	
-	float maxThermalOutput = 1000.0f; // MW
-	float targetThermal = 0.0f;
-	float maxHeatRemoval = 420.0f;
-	float activeCoolingTempPull = 182.0f;
-	float maxExtraCoreHeat = 250.0f;
-	float currentCondenserBackheatOffset = 45.0f;
 	float ambientTemperature = 25.0f;
-	float coreTemperatureGain = 0.65f;
 	float equilibriumTemperature = 88.0f;
 	float coreThermalResponseRate = 0.4f;
-	float boilTemperature = 100.0f;
-	float fullSteamRateTemperature = 200.0f;
-	float maxSteamOutputRate = 1500.f;
-	float targetSteamOutputRate = 0.0f;
-	float steamLoopResponseRate = 0.6f;
-	float efficiency = 0.6f;
 	float maxElectricalOutput = 2000.0f;
 	float targetElectricalOutput = 0.0f;
 	float electricalResponseRate = 1.2f;
