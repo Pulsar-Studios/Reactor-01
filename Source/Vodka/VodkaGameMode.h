@@ -3,6 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "ReactorSubsystem.h"
+#include "VodkaGameStateBase.h"
 #include "GameFramework/GameModeBase.h"
 #include "VodkaGameMode.generated.h"
 
@@ -16,6 +18,38 @@ class AVodkaGameMode : public AGameModeBase
 
 public:
 	AVodkaGameMode();
+	
+protected:
+	virtual void BeginPlay() override;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Quota")
+	float BaseQuota = 1000.0f;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Quota")
+	float QuotaMultiplierPerDay = 1.5f;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Quota")
+	float ShiftDurationSeconds = 300.0f;
+	
+	UFUNCTION(BlueprintImplementableEvent, Category = "Quota")
+	void OnQuotaMet();
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "Quota")
+	void OnQuotaFailed();
+	
+private:
+	
+	UPROPERTY()
+	TObjectPtr<AVodkaGameStateBase> CachedGameState;
+	
+	UPROPERTY()
+	TObjectPtr<UReactorSubsystem> CachedReactor;
+	
+	FTimerHandle ShiftTimerHandle;
+	
+	void StartShift();
+	void UpdateShift();
+	void EndShift();
 };
 
 

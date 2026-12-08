@@ -7,6 +7,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
+#include "InteractableBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Vodka.h"
 
@@ -55,6 +56,8 @@ void AVodkaCharacter::Tick(float DeltaTime)
 	float TargetFOV = IsSprinting ? SprintFOV : DefaultFOV;
 	float NewFOV = FMath::FInterpTo(FirstPersonCameraComponent->FieldOfView, TargetFOV, DeltaTime, FOVInterpSpeed);
 	FirstPersonCameraComponent->SetFieldOfView(NewFOV);
+	
+	CheckForInteractables();
 }
 
 void AVodkaCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -144,4 +147,45 @@ void AVodkaCharacter::DoJumpEnd()
 {
 	// pass StopJumping to the character
 	StopJumping();
+}
+
+
+void AVodkaCharacter::CheckForInteractables()
+{
+	FVector Start = FirstPersonCameraComponent->GetComponentLocation();
+	FVector End = Start + (FirstPersonCameraComponent->GetForwardVector() * InteractionDistance);
+	
+	FHitResult HitResult;
+	FCollisionQueryParams Params;
+	Params.AddIgnoredActor(this);
+	
+	bool Hit = GetWorld()->LineTraceSingleByChannel(
+		HitResult,
+		Start,
+		End,
+		ECC_Visibility,
+		Params
+	);
+	
+	AInteractableBase* HitInteractable = nullptr;
+	
+	if (Hit && HitResult.GetActor())
+	{
+		HitInteractable = Cast<AInteractableBase>(HitResult.GetActor());
+	}
+	
+	if (HitInteractable != CurrentInteractable)
+	{
+		if (CurrentInteractable)
+		{
+			CurrentInteractable->SetHighlighted(false);
+		}
+		
+		if (HitInteractable)
+		{
+			HitInteractable->SetHighlighted(true);
+		}
+		
+		CurrentInteractable = HitInteractable;
+	}
 }

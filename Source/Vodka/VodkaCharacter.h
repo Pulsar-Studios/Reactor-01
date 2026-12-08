@@ -7,6 +7,7 @@
 #include "Logging/LogMacros.h"
 #include "VodkaCharacter.generated.h"
 
+class AInteractableBase;
 class UInputComponent;
 class USkeletalMeshComponent;
 class UCameraComponent;
@@ -110,6 +111,14 @@ protected:
 
 public:
 
+	void CheckForInteractables();
+	
+	UPROPERTY()
+	AInteractableBase* CurrentInteractable = nullptr;
+	
+	UPROPERTY(EditAnywhere, Category = "Interaction")
+	float InteractionDistance = 300.0f;
+	
 	/** Returns the first person mesh **/
 	USkeletalMeshComponent* GetFirstPersonMesh() const { return FirstPersonMesh; }
 
