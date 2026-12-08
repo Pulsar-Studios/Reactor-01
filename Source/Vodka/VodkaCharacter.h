@@ -70,9 +70,18 @@ protected:
 	UPROPERTY(EditAnywhere, Category ="Input")
 	class UInputAction* MouseLookAction;
 	
+	UPROPERTY(EditAnywhere, Category ="Input")
+	UInputAction* InteractAction;
+	
+	UPROPERTY(EditAnywhere, Category ="Input")
+	UInputAction* ExitAction;
+	
 public:
 	AVodkaCharacter();
 	virtual void Tick(float DeltaTime) override;
+	
+	UPROPERTY(BlueprintReadWrite, Category = "Interaction")
+	bool IsInteracting;
 protected:
 	
 	/** Called from Input Actions for movement input */
@@ -112,6 +121,9 @@ protected:
 public:
 
 	void CheckForInteractables();
+	void Interact();
+	void StopInteract();
+	void Exit();
 	
 	UPROPERTY()
 	AInteractableBase* CurrentInteractable = nullptr;
