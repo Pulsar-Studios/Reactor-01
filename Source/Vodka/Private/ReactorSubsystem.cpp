@@ -25,7 +25,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
 	{
-		rawTargetPower = (FMath::Pow(coreTemperature, 1.1f) + (150.0f * turbineThrottle));
+		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * (1.0f + turbineThrottle));
 
 	}
 
