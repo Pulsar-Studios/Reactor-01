@@ -26,7 +26,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	control += (control / 69) * count; 
 	
 	const float rawTargetTemp = (control)
-	- (coolantFlow * 400.0f)
+	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5) * 400.0f)
 	- (feedwaterSupplyRateMultiplier * 200.0f)
 	- (condenserCoolingEffectiveness * 150.0f);
 
@@ -40,7 +40,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
 	{
-		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * (1.0f + turbineThrottle));
+		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * (1.0f + turbineThrottle + (float)turbineEfficiency / 5));
 
 	}
 
@@ -52,7 +52,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	
 	if (counter >= 5.0f)
 	{
-		int32 ControlRodFailure = FMath::RandRange(0, 9*static_cast<int>(controlRodWithdrawal));
+		int32 ControlRodFailure = FMath::RandRange(0, 9*static_cast<int>(controlRodWithdrawal) + equipmentReliability);
 		
 		if (ControlRodFailure == 0)
 		{

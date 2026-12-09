@@ -1,6 +1,8 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "VodkaGameMode.h"
+
+#include "EconomySubsystem.h"
 #include "VodkaGameStateBase.h"
 #include "ReactorSubsystem.h"
 #include "Engine/GameInstance.h"
@@ -20,6 +22,8 @@ void AVodkaGameMode::BeginPlay()
 	{
 		CachedReactor = GI->GetSubsystem<UReactorSubsystem>();
 	}
+	
+	CachedGameState->BonusRate = BonusRate;
 	
 	StartShift();
 }
@@ -60,6 +64,10 @@ void AVodkaGameMode::EndShift()
 	if (CachedGameState->CurrentPower >= CachedGameState->TargetQuota)
 	{
 		CachedGameState->CurrentDay++;
+		if (UGameInstance* GI = GetGameInstance())
+		{
+			GI->GetSubsystem<UEconomySubsystem>()->money += (CachedGameState->CurrentDay-1) * 20 + ((CachedGameState->CurrentPower - CachedGameState->TargetQuota) * CachedGameState->BonusRate);
+		}
 		OnQuotaMet();
 	}
 	else

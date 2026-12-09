@@ -26,4 +26,7 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, Category = "Quota")
 	int32 CurrentDay = 1;
+	
+	UPROPERTY(BlueprintReadOnly, Category = "Quota")
+	float BonusRate = 0.05f;
 };

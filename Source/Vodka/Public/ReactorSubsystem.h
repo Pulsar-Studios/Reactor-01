@@ -20,6 +20,15 @@ public:
 	
 	TArray<bool> controlRods;
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	int turbineEfficiency;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+    int coolantEffectiveness;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+    int equipmentReliability;
+	
 	// Read-onlys  
 	
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")

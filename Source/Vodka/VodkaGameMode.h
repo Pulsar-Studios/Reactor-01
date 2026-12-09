@@ -29,7 +29,10 @@ protected:
 	float QuotaMultiplierPerDay = 1.5f;
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Quota")
-	float ShiftDurationSeconds = 300.0f;
+	float ShiftDurationSeconds = 10.0f;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Quota")
+	float BonusRate = 0.05f;
 	
 	UFUNCTION(BlueprintImplementableEvent, Category = "Quota")
 	void OnQuotaMet();
