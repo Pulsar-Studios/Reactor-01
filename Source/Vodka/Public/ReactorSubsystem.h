@@ -18,7 +18,27 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 	
 public:	
 	
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
+	bool controlRodHasFailed = false;
+	
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
+	TArray<int32> RowOffsets = { 0, 5, 12, 21, 30, 39, 48, 57, 64 };
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	TArray<bool> controlRods;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	bool turbineFailed = false;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	bool feedwaterSupplyFailed = false;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	bool coolantFailed = false;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	bool condenserCoolingFailed = false;
+	
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	int turbineEfficiency;
@@ -69,7 +89,13 @@ private:
 	float maxElectricalOutput = 2000.0f;
 	float targetElectricalOutput = 0.0f;
 	float electricalResponseRate = 1.2f;
+	float controlFailureCounter = 0.0f;
 	float counter = 0.0f;
+	
+	float turbineStress = 0.0f;
+	float coolantStress = 0.0f;
+	float condenserCoolingStress = 0.0f;
+	float feedwaterSupplyStress = 0.0f;
 	
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
