@@ -25,12 +25,6 @@ public class Vodka : ModuleRules
 
 		PublicIncludePaths.AddRange(new string[] {
 			"Vodka",
-			"Vodka/Variant_Horror",
-			"Vodka/Variant_Horror/UI",
-			"Vodka/Variant_Shooter",
-			"Vodka/Variant_Shooter/AI",
-			"Vodka/Variant_Shooter/UI",
-			"Vodka/Variant_Shooter/Weapons"
 		});
 
 		// Uncomment if you are using Slate UI

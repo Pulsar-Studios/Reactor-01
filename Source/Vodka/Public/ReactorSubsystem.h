@@ -9,13 +9,16 @@
 /**
  * 
  */
-UCLASS()
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnControlRodFailedSignature, FString, Rod);
+UCLASS(BlueprintType)
 class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTickableGameObject
 {
 	GENERATED_BODY()
 	
 public:	
 	
+	TArray<bool> controlRods;
 	
 	// Read-onlys  
 	
@@ -45,6 +48,9 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	float turbineThrottle = 0.5f;
 	
+	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
+	FOnControlRodFailedSignature OnControlRodFailed;
+	
 	// Everything else
 private:
 	
@@ -54,8 +60,14 @@ private:
 	float maxElectricalOutput = 2000.0f;
 	float targetElectricalOutput = 0.0f;
 	float electricalResponseRate = 1.2f;
+	float counter = 0.0f;
 	
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
 	virtual bool IsTickable() const override;
+	
+	void FailControlRod();
+
+public:
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 };
