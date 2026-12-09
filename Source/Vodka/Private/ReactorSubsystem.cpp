@@ -11,7 +11,16 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		return;
 	}
 	
+	controlFailureCounter += DeltaTime;
 	counter += DeltaTime;
+	
+	if (!feedwaterSupplyFailed) feedwaterSupplyStress += DeltaTime * feedwaterSupplyRateMultiplier;
+		
+	if (!turbineFailed) turbineStress += DeltaTime * turbineThrottle;
+	if (!condenserCoolingFailed) condenserCoolingStress += DeltaTime * condenserCoolingEffectiveness;
+	if (!coolantFailed) coolantStress += DeltaTime * coolantEffectiveness;
+	
+	
 	
 	int count = 0;
 	for (int i = 0; i < controlRods.Num(); ++i)
@@ -21,14 +30,15 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				count++;
 			}
 	}
+	controlRodHasFailed = (count > 0);
 	
 	float control = controlRodWithdrawal * 2000.0f;
 	control += (control / 69) * count; 
 	
 	const float rawTargetTemp = (control)
-	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5) * 400.0f)
-	- (feedwaterSupplyRateMultiplier * 200.0f)
-	- (condenserCoolingEffectiveness * 150.0f);
+	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed) * 400.0f)
+	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed)
+	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed);
 
 	equilibriumTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), rawTargetTemp);
 
@@ -40,8 +50,8 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
 	{
-		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * (1.0f + turbineThrottle + (float)turbineEfficiency / 5));
-
+		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed));
+		
 	}
 
 	targetElectricalOutput = FMath::Clamp(rawTargetPower, 0.0f, maxElectricalOutput);
@@ -50,7 +60,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	electricalOutput += (targetElectricalOutput - electricalOutput) * electricityAlpha;
 	electricalOutput = FMath::Clamp(electricalOutput, 0.0f, maxElectricalOutput);
 	
-	if (counter >= 5.0f)
+	if (controlFailureCounter >= 25.0f)
 	{
 		int32 ControlRodFailure = FMath::RandRange(0, 9*static_cast<int>(controlRodWithdrawal) + equipmentReliability);
 		
@@ -59,12 +69,64 @@ void UReactorSubsystem::Tick(float DeltaTime)
 			FailControlRod();
 		}
 		
+		controlFailureCounter = 0.0f;
+	}
+	
+	if (counter >= 3.0f)
+	{
+		int toFail = FMath::RandRange(0, 3);
+
+		switch (toFail)
+		{
+		case 0:
+			{
+				if (turbineStress >= 45.0f) turbineFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(turbineStress), 45);
+				if (num == 45) turbineFailed = true;
+				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Turbine Failed"));
+			break;
+			}
+		case 1:
+			{
+				if (coolantStress >= 55.0f) coolantFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(coolantStress), 55);
+				if (num == 55) coolantFailed = true;
+				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Coolant Failed"));
+				break;
+			}
+		case 2:
+			{
+				if (feedwaterSupplyStress >= 30.0f) feedwaterSupplyFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(feedwaterSupplyStress), 30);
+				if (num == 30) feedwaterSupplyFailed = true;
+				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Feedwater Failed"));
+				break;
+			}
+		case 3:
+			{
+				if (condenserCoolingStress >= 80.0f) condenserCoolingFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(condenserCoolingStress), 80);
+				if (num == 80) condenserCoolingFailed = true;
+				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Condenser Failed"));
+				break;
+			}
+		}
 		counter = 0.0f;
 	}
+	
 }
 
 void UReactorSubsystem::FailControlRod()
 {
+		bool bah = true;
+		for (int i = 0; i < 69; i++)
+		{
+			if (controlRods[i] == true)
+			{
+				bah = false;
+			}
+		}
+	if (bah) return;
 		char letter = 64 + FMath::RandRange(1, 9);
 		char num;
 		if (letter == 'A' || letter == 'I')
@@ -80,10 +142,9 @@ void UReactorSubsystem::FailControlRod()
 			num = '0' + FMath::RandRange(1, 9);
 		}
 	
-		int32 L = letter - 'A';
-        int32 numVal = num - '0';
-        int32 baseOffset = 5 * FMath::Min(L, 1) + 7 * FMath::Max(FMath::Min(L - 1, 1), 0) + 9 * FMath::Max(FMath::Min(L - 2, 5), 0) + 7 * FMath::Max(L - 7, 0) - 7 * FMath::Max(L - 8, 0);
-        int32 index = baseOffset + (numVal - 1);
+		int32 L = FMath::Clamp(letter - 'A', 0, 8);
+		int32 index = RowOffsets[L] + (num - '0') - 1;
+		
 	
 		if (!controlRods[index])
 		{
@@ -93,6 +154,7 @@ void UReactorSubsystem::FailControlRod()
 		controlRods[index] = false;
 	
 		FString failed = FString::Printf(TEXT("%c%c"), letter, num);
+
 		OnControlRodFailed.Broadcast(failed);
 }
 
