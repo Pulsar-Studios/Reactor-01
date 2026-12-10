@@ -19,6 +19,9 @@ class AVodkaGameMode : public AGameModeBase
 public:
 	AVodkaGameMode();
 	
+	UFUNCTION(BlueprintCallable, Category = "Quota")
+	void StartShift();
+	
 protected:
 	virtual void BeginPlay() override;
 	
@@ -50,7 +53,7 @@ private:
 	
 	FTimerHandle ShiftTimerHandle;
 	
-	void StartShift();
+
 	void UpdateShift();
 	void EndShift();
 };
