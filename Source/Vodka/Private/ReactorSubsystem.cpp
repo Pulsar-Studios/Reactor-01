@@ -4,6 +4,11 @@
 #include "ReactorSubsystem.h"
 
 
+void UReactorSubsystem::TurbineRepaired()
+{
+	OnTurbineRepaired.Broadcast();
+}
+
 void UReactorSubsystem::Tick(float DeltaTime)
 {
 	if (DeltaTime <= 0.0f)
@@ -83,6 +88,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				if (turbineStress >= 45.0f) turbineFailed = true;
 				int num = FMath::RandRange(FMath::RoundToInt(turbineStress), 45);
 				if (num == 45) turbineFailed = true;
+				OnTurbineFailed.Broadcast();
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Turbine Failed"));
 			break;
 			}
