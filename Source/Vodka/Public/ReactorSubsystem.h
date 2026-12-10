@@ -91,6 +91,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Reactor|Events")
 	void TurbineRepaired();
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor|Events")
+	bool powerOutage;
+	
 	// Everything else
 private:
 	
