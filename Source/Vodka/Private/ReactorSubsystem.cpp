@@ -119,6 +119,16 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		}
 		counter = 0.0f;
 	}
+	powerCounter += DeltaTime;
+	if (powerCounter >= 70.0f)
+	{
+		powerCounter = 0.0f;
+		int32 PowerOutage = FMath::RandRange(0, 1);
+		if (PowerOutage == 0)
+		{
+			powerOutage = true;
+		}
+	}
 	
 }
 

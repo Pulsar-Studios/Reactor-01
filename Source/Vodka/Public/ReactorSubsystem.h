@@ -113,6 +113,7 @@ private:
 	float coolantStress = 0.0f;
 	float condenserCoolingStress = 0.0f;
 	float feedwaterSupplyStress = 0.0f;
+	float powerCounter = 0.0f;
 	
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
