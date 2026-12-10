@@ -14,11 +14,11 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	controlFailureCounter += DeltaTime;
 	counter += DeltaTime;
 	
-	if (!feedwaterSupplyFailed) feedwaterSupplyStress += DeltaTime * feedwaterSupplyRateMultiplier;
+	if (!feedwaterSupplyFailed) feedwaterSupplyStress += DeltaTime * FMath::Pow(1 + feedwaterSupplyRateMultiplier, 2.0f);
 		
-	if (!turbineFailed) turbineStress += DeltaTime * turbineThrottle;
-	if (!condenserCoolingFailed) condenserCoolingStress += DeltaTime * condenserCoolingEffectiveness;
-	if (!coolantFailed) coolantStress += DeltaTime * coolantEffectiveness;
+	if (!turbineFailed) turbineStress += DeltaTime * FMath::Pow(1 + turbineThrottle, 2.0f);
+	if (!condenserCoolingFailed) condenserCoolingStress += DeltaTime * FMath::Pow(1 + condenserCoolingEffectiveness, 2.0f);
+	if (!coolantFailed) coolantStress += DeltaTime * FMath::Pow(1 + coolantEffectiveness, 2.0f);
 	
 	
 	
@@ -54,11 +54,11 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		
 	}
 
-	targetElectricalOutput = FMath::Clamp(rawTargetPower, 0.0f, maxElectricalOutput);
+	targetElectricalOutput = FMath::Clamp(rawTargetPower, 0.0f, 99999);
 
 	const float electricityAlpha = 1.0f - FMath::Exp(-electricalResponseRate * DeltaTime);
 	electricalOutput += (targetElectricalOutput - electricalOutput) * electricityAlpha;
-	electricalOutput = FMath::Clamp(electricalOutput, 0.0f, maxElectricalOutput);
+	electricalOutput = FMath::Clamp(electricalOutput, 0.0f, 99999);
 	
 	if (controlFailureCounter >= 25.0f)
 	{
