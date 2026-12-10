@@ -9,6 +9,40 @@ void UReactorSubsystem::TurbineRepaired()
 	OnTurbineRepaired.Broadcast();
 }
 
+void UReactorSubsystem::ResetReactor()
+{
+	controlFailureCounter = 0;
+	counter = 0;
+	feedwaterSupplyFailed = false;
+	condenserCoolingFailed = false;
+	coolantFailed = false;
+	turbineFailed = false;
+	
+	feedwaterSupplyStress = 0.0f;
+	condenserCoolingStress = 0.0f;
+	coolantStress = 0.0f;
+	turbineStress = 0.0f;
+	
+	controlRodHasFailed = false;
+	
+	controlRodWithdrawal = 0.0f;
+	turbineThrottle = 0.0f;
+	condenserCoolingEffectiveness = 0.0f;
+	coolantEffectiveness = 0.0f;
+	feedwaterSupplyRateMultiplier = 0.0f;
+	
+	powerOutage = false;
+	
+	for (auto& rod : controlRods)
+	{
+		rod = true;
+	}
+	
+	meltingDown = false;
+	electricalOutput = 0.0f;
+	coreTemperature = 25.0f;
+}
+
 void UReactorSubsystem::Tick(float DeltaTime)
 {
 	if (DeltaTime <= 0.0f)
