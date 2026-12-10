@@ -82,6 +82,9 @@ public:
 	
 	UPROPERTY(BlueprintReadWrite, Category = "Interaction")
 	bool IsInteracting;
+	
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Interaction")
+	FString LookingAt;
 protected:
 	
 	/** Called from Input Actions for movement input */

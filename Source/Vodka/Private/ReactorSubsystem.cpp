@@ -75,9 +75,9 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	control += (control / 69) * count; 
 	
 	const float rawTargetTemp = (control)
-	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed) * 400.0f)
-	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed)
-	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed);
+	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed * !meltingDown) * 400.0f)
+	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed * !meltingDown)
+	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed * !meltingDown);
 
 	equilibriumTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), rawTargetTemp);
 
