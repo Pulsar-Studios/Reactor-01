@@ -51,6 +51,13 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	const float coreAlpha = 1.0f - FMath::Exp(-coreThermalResponseRate * DeltaTime);
 	coreTemperature += (equilibriumTemperature - coreTemperature) * coreAlpha;
 	coreTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), coreTemperature);
+	
+	if (coreTemperature >= 1800.0f)
+	{
+		meltingDown = true;
+		powerOutage = true;
+		OnMeltdown.Broadcast();
+	}
 
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
@@ -118,6 +125,17 @@ void UReactorSubsystem::Tick(float DeltaTime)
 			}
 		}
 		counter = 0.0f;
+	}
+	powerCounter += DeltaTime;
+	if (powerCounter >= 70.0f)
+	{
+		powerCounter = 0.0f;
+		int32 PowerOutage = FMath::RandRange(0, 1);
+		if (PowerOutage == 0)
+		{
+			powerOutage = true;
+
+		}
 	}
 	
 }

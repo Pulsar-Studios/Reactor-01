@@ -13,12 +13,16 @@
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnControlRodFailedSignature, FString, Rod);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTurbineFailedSignature);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTurbineRepairedSignature);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FMeltdownSignature);
 UCLASS(BlueprintType)
 class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTickableGameObject
 {
 	GENERATED_BODY()
 	
 public:	
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	int controlRodStock = 3;
 	
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
 	bool controlRodHasFailed = false;
@@ -88,6 +92,12 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
 	FTurbineRepairedSignature OnTurbineRepaired;
 	
+	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
+	FMeltdownSignature OnMeltdown;
+	
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor|Events")
+	bool meltingDown = false;
+	
 	UFUNCTION(BlueprintCallable, Category = "Reactor|Events")
 	void TurbineRepaired();
 	
@@ -110,6 +120,7 @@ private:
 	float coolantStress = 0.0f;
 	float condenserCoolingStress = 0.0f;
 	float feedwaterSupplyStress = 0.0f;
+	float powerCounter = 0.0f;
 	
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
