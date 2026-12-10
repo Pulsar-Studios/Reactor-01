@@ -14,6 +14,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnControlRodFailedSignature, FStrin
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTurbineFailedSignature);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTurbineRepairedSignature);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FMeltdownSignature);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FPauseSignature);
 UCLASS(BlueprintType)
 class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTickableGameObject
 {
