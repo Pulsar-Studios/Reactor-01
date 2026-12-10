@@ -83,6 +83,9 @@ public:
 	UPROPERTY(BlueprintReadWrite, Category = "Interaction")
 	bool IsInteracting;
 	
+	UPROPERTY(BlueprintReadWrite, Category = "Interaction")
+	bool Da;
+	
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Interaction")
 	FString LookingAt;
 protected:
@@ -128,7 +131,7 @@ public:
 	void StopInteract();
 	void Exit();
 	
-	UPROPERTY()
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Interaction")
 	AInteractableBase* CurrentInteractable = nullptr;
 	
 	UPROPERTY(EditAnywhere, Category = "Interaction")
