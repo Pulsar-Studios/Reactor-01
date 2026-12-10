@@ -121,6 +121,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	if (counter >= 3.0f)
 	{
 		int toFail = FMath::RandRange(0, 3);
+		toFail = 1;
 
 		switch (toFail)
 		{
