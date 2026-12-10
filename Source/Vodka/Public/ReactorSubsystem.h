@@ -20,6 +20,9 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 	
 public:	
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	int controlRodStock = 3;
+	
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
 	bool controlRodHasFailed = false;
 	
