@@ -96,7 +96,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
 	{
-		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed));
+		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed)) / 2;
 		
 	}
 
@@ -121,7 +121,6 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	if (counter >= 3.0f)
 	{
 		int toFail = FMath::RandRange(0, 3);
-		toFail = 1;
 
 		switch (toFail)
 		{

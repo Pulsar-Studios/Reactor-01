@@ -216,6 +216,7 @@ void AVodkaCharacter::Interact()
 void AVodkaCharacter::Exit()
 {
 	UE_LOG(LogTemp, Error, TEXT("Pain"));
+	OnExitInteract.Broadcast();
 	if (IsInteracting || Da)
 	{
 		IsInteracting = false;

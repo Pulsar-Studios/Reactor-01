@@ -19,6 +19,7 @@ DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 /**
  *  A basic first person character
  */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnExitInteractSignature);
 UCLASS(abstract)
 class AVodkaCharacter : public ACharacter
 {
@@ -79,6 +80,9 @@ protected:
 public:
 	AVodkaCharacter();
 	virtual void Tick(float DeltaTime) override;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Interaction")
+	FOnExitInteractSignature OnExitInteract;
 	
 	UPROPERTY(BlueprintReadWrite, Category = "Interaction")
 	bool IsInteracting;
