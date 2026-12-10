@@ -9,6 +9,40 @@ void UReactorSubsystem::TurbineRepaired()
 	OnTurbineRepaired.Broadcast();
 }
 
+void UReactorSubsystem::ResetReactor()
+{
+	controlFailureCounter = 0;
+	counter = 0;
+	feedwaterSupplyFailed = false;
+	condenserCoolingFailed = false;
+	coolantFailed = false;
+	turbineFailed = false;
+	
+	feedwaterSupplyStress = 0.0f;
+	condenserCoolingStress = 0.0f;
+	coolantStress = 0.0f;
+	turbineStress = 0.0f;
+	
+	controlRodHasFailed = false;
+	
+	controlRodWithdrawal = 0.0f;
+	turbineThrottle = 0.0f;
+	condenserCoolingEffectiveness = 0.0f;
+	coolantEffectiveness = 0.0f;
+	feedwaterSupplyRateMultiplier = 0.0f;
+	
+	powerOutage = false;
+	
+	for (auto& rod : controlRods)
+	{
+		rod = true;
+	}
+	
+	meltingDown = false;
+	electricalOutput = 0.0f;
+	coreTemperature = 25.0f;
+}
+
 void UReactorSubsystem::Tick(float DeltaTime)
 {
 	if (DeltaTime <= 0.0f)
@@ -41,9 +75,9 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	control += (control / 69) * count; 
 	
 	const float rawTargetTemp = (control)
-	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed) * 400.0f)
-	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed)
-	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed);
+	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed * !meltingDown) * 400.0f)
+	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed * !meltingDown)
+	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed * !meltingDown);
 
 	equilibriumTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), rawTargetTemp);
 
@@ -87,6 +121,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	if (counter >= 3.0f)
 	{
 		int toFail = FMath::RandRange(0, 3);
+		toFail = 1;
 
 		switch (toFail)
 		{

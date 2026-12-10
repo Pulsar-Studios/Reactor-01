@@ -168,7 +168,7 @@ void AVodkaCharacter::CheckForInteractables()
 	
 	FHitResult HitResult;
 	FCollisionQueryParams Params;
-	Params.AddIgnoredActor(this);
+	// Params.AddIgnoredActor(this);
 	
 	bool Hit = GetWorld()->LineTraceSingleByChannel(
 		HitResult,
@@ -195,6 +195,10 @@ void AVodkaCharacter::CheckForInteractables()
 		if (HitInteractable)
 		{
 			HitInteractable->SetHighlighted(true);
+			LookingAt = HitInteractable->GetActorNameOrLabel();
+		} else
+		{
+			LookingAt = "";
 		}
 		
 		CurrentInteractable = HitInteractable;
@@ -212,13 +216,16 @@ void AVodkaCharacter::Interact()
 void AVodkaCharacter::Exit()
 {
 	UE_LOG(LogTemp, Error, TEXT("Pain"));
-	if (IsInteracting)
+	if (IsInteracting || Da)
 	{
 		IsInteracting = false;
+		Da = false;
 		if (CurrentInteractable)
 		{
+			UE_LOG(LogTemp, Error, TEXT("Exiting"));
 			CurrentInteractable->ExitInteract();
 		}
+		UE_LOG(LogTemp, Error, TEXT("bad"));
 	}
 	else
 	{
