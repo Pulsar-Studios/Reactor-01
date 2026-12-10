@@ -51,6 +51,12 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	const float coreAlpha = 1.0f - FMath::Exp(-coreThermalResponseRate * DeltaTime);
 	coreTemperature += (equilibriumTemperature - coreTemperature) * coreAlpha;
 	coreTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), coreTemperature);
+	
+	if (coreTemperature >= 1800.0f)
+	{
+		meltingDown = true;
+		OnMeltdown.Broadcast();
+	}
 
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)

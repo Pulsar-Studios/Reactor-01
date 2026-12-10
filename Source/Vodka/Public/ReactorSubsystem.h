@@ -13,6 +13,7 @@
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnControlRodFailedSignature, FString, Rod);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTurbineFailedSignature);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTurbineRepairedSignature);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FMeltdownSignature);
 UCLASS(BlueprintType)
 class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTickableGameObject
 {
@@ -90,6 +91,12 @@ public:
 	
 	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
 	FTurbineRepairedSignature OnTurbineRepaired;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
+	FMeltdownSignature OnMeltdown;
+	
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor|Events")
+	bool meltingDown = false;
 	
 	UFUNCTION(BlueprintCallable, Category = "Reactor|Events")
 	void TurbineRepaired();
