@@ -55,6 +55,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	if (coreTemperature >= 1800.0f)
 	{
 		meltingDown = true;
+		powerOutage = true;
 		OnMeltdown.Broadcast();
 	}
 
@@ -133,6 +134,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		if (PowerOutage == 0)
 		{
 			powerOutage = true;
+
 		}
 	}
 	
