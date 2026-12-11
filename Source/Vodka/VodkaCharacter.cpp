@@ -196,7 +196,7 @@ void AVodkaCharacter::CheckForInteractables()
 		if (HitInteractable)
 		{
 			HitInteractable->SetHighlighted(true);
-			LookingAt = HitInteractable->GetActorNameOrLabel();
+			LookingAt = HitInteractable->name;
 		} else
 		{
 			LookingAt = "";
