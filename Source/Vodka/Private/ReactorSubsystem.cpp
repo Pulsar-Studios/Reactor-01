@@ -106,7 +106,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	coreTemperature += (equilibriumTemperature - coreTemperature) * coreAlpha;
 	coreTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), coreTemperature);
 	
-	if (coreTemperature >= 1800.0f)
+	if (coreTemperature >= 1800.0f && !meltingDown)
 	{
 		meltingDown = true;
 		powerOutage = true;
