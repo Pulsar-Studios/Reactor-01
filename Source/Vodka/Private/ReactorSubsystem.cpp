@@ -41,6 +41,8 @@ void UReactorSubsystem::ResetReactor()
 	meltingDown = false;
 	electricalOutput = 0.0f;
 	coreTemperature = 25.0f;
+	
+	nuclearWaste = 0.0f;
 }
 
 void UReactorSubsystem::Tick(float DeltaTime)
@@ -48,6 +50,12 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	if (DeltaTime <= 0.0f)
 	{
 		return;
+	}
+	
+	nuclearWaste += DeltaTime / 60.0f;
+	if (nuclearWaste >= 1.0f)
+	{
+		nuclearWaste = 1.0f;
 	}
 	
 	controlFailureCounter += DeltaTime;

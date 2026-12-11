@@ -21,6 +21,9 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 	GENERATED_BODY()
 	
 public:	
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
+	float nuclearWaste = 0.0f;
+	
 	UFUNCTION(BlueprintCallable, Category = "Reactor")
 	void ResetReactor();
 	
