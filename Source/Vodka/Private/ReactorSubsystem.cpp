@@ -118,7 +118,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		controlFailureCounter = 0.0f;
 	}
 	
-	if (counter >= 3.0f)
+	if (counter >= 5.0f)
 	{
 		int toFail = FMath::RandRange(0, 3);
 
@@ -126,26 +126,26 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		{
 		case 0:
 			{
-				if (turbineStress >= 45.0f) turbineFailed = true;
-				int num = FMath::RandRange(FMath::RoundToInt(turbineStress), 45);
-				if (num == 45) turbineFailed = true;
+				if (turbineStress >= 60.0f) turbineFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(turbineStress), 60);
+				if (num == 60) turbineFailed = true;
 				OnTurbineFailed.Broadcast();
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Turbine Failed"));
 			break;
 			}
 		case 1:
 			{
-				if (coolantStress >= 55.0f) coolantFailed = true;
-				int num = FMath::RandRange(FMath::RoundToInt(coolantStress), 55);
-				if (num == 55) coolantFailed = true;
+				if (coolantStress >= 70.0f) coolantFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(coolantStress), 70);
+				if (num == 70) coolantFailed = true;
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Coolant Failed"));
 				break;
 			}
 		case 2:
 			{
-				if (feedwaterSupplyStress >= 30.0f) feedwaterSupplyFailed = true;
-				int num = FMath::RandRange(FMath::RoundToInt(feedwaterSupplyStress), 30);
-				if (num == 30) feedwaterSupplyFailed = true;
+				if (feedwaterSupplyStress >= 50.0f) feedwaterSupplyFailed = true;
+				int num = FMath::RandRange(FMath::RoundToInt(feedwaterSupplyStress), 50);
+				if (num == 50) feedwaterSupplyFailed = true;
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Feedwater Failed"));
 				break;
 			}

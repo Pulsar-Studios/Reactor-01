@@ -21,9 +21,6 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 	GENERATED_BODY()
 	
 public:	
-	
-
-	
 	UFUNCTION(BlueprintCallable, Category = "Reactor")
 	void ResetReactor();
 	
