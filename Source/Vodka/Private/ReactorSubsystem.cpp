@@ -52,7 +52,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		return;
 	}
 	
-	nuclearWaste += DeltaTime / 60.0f;
+	nuclearWaste += DeltaTime / 120.0f;
 	if (nuclearWaste >= 1.0f)
 	{
 		nuclearWaste = 1.0f;
@@ -82,7 +82,19 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float control = controlRodWithdrawal * 2000.0f;
 	control += (control / 69) * count; 
 	
-	const float rawTargetTemp = (control)
+
+	
+	float rawTargetTemp = (control)
+	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed * !meltingDown) * 400.0f)
+	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed * !meltingDown)
+	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed * !meltingDown);
+	
+	if (controlRodWithdrawal >= 0.7)
+	{
+		control += (1 - controlRodWithdrawal) * (rawTargetTemp / 300) * 20; 
+	}
+	
+	rawTargetTemp = (control)
 	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed * !meltingDown) * 400.0f)
 	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed * !meltingDown)
 	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed * !meltingDown);
@@ -104,7 +116,11 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
 	{
-		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed)) / 2 / (nuclearWaste * 4);
+		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed)) / 2;
+		if (nuclearWaste >= 0.75f)
+		{
+			rawTargetPower /= (nuclearWaste * 4);
+		}
 		
 	}
 
