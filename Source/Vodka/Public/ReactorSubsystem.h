@@ -63,13 +63,13 @@ public:
 	
 	// Read-onlys  
 	
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	bool canFail = true;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	float coreTemperature = 25.0f;
 	
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
-	float steamGeneration = 0.0f;
-	
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	float electricalOutput = 0.0f;
 	
 	// Player-controlled

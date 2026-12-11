@@ -11,6 +11,7 @@ void UReactorSubsystem::TurbineRepaired()
 
 void UReactorSubsystem::ResetReactor()
 {
+	canFail = true;
 	controlFailureCounter = 0;
 	counter = 0;
 	feedwaterSupplyFailed = false;
@@ -130,7 +131,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	electricalOutput += (targetElectricalOutput - electricalOutput) * electricityAlpha;
 	electricalOutput = FMath::Clamp(electricalOutput, 0.0f, 99999);
 	
-	if (controlFailureCounter >= 25.0f)
+	if (controlFailureCounter >= 25.0f && canFail)
 	{
 		int32 ControlRodFailure = FMath::RandRange(0, 9*static_cast<int>(controlRodWithdrawal) + equipmentReliability);
 		
@@ -142,7 +143,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		controlFailureCounter = 0.0f;
 	}
 	
-	if (counter >= 5.0f)
+	if (counter >= 5.0f && canFail)
 	{
 		int toFail = FMath::RandRange(0, 3);
 
@@ -189,7 +190,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		counter = 0.0f;
 	}
 	powerCounter += DeltaTime;
-	if (powerCounter >= 70.0f)
+	if (powerCounter >= 70.0f && canFail)
 	{
 		powerCounter = 0.0f;
 		int32 PowerOutage = FMath::RandRange(0, 1);

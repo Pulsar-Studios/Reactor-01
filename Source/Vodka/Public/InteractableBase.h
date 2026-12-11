@@ -17,6 +17,9 @@ public:
 	
 	void SetHighlighted(bool highlighted);
 
+    UPROPERTY(BlueprintReadOnly, EditAnywhere)
+    FString name;
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

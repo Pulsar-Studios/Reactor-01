@@ -20,6 +20,8 @@ DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
  *  A basic first person character
  */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnExitInteractSignature);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInteractSignature, FString, Name);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnJumpSignature);
 UCLASS(abstract)
 class AVodkaCharacter : public ACharacter
 {
@@ -83,6 +85,12 @@ public:
 	
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
 	FOnExitInteractSignature OnExitInteract;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Interaction")
+	FOnInteractSignature OnInteract;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Interaction")
+	FOnJumpSignature OnJump;
 	
 	UPROPERTY(BlueprintReadWrite, Category = "Interaction")
 	bool IsInteracting;

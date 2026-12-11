@@ -149,6 +149,7 @@ void AVodkaCharacter::DoMove(float Right, float Forward)
 void AVodkaCharacter::DoJumpStart()
 {
 	if (IsInteracting) return;
+	OnJump.Broadcast();
 	// pass Jump to the character
 	Jump();
 }
@@ -207,9 +208,14 @@ void AVodkaCharacter::CheckForInteractables()
 
 void AVodkaCharacter::Interact()
 {
+	
 	if (CurrentInteractable)
 	{
+		OnInteract.Broadcast(CurrentInteractable->name);
 		CurrentInteractable->Interact();
+	} else
+	{
+		OnInteract.Broadcast("");
 	}
 }
 

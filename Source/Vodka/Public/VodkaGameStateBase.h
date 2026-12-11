@@ -15,18 +15,18 @@ class VODKA_API AVodkaGameStateBase : public AGameStateBase
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadOnly, Category = "Quota")
+	UPROPERTY(BlueprintReadWrite, Category = "Quota")
 	float CurrentPower = 0.0f;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Quota")
+	UPROPERTY(BlueprintReadWrite, Category = "Quota")
 	float TargetQuota = 1000.0f;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Quota")
+	UPROPERTY(BlueprintReadWrite, Category = "Quota")
 	float TimeRemaining = 300.0f;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Quota")
+	UPROPERTY(BlueprintReadWrite, Category = "Quota")
 	int32 CurrentDay = 1;
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Quota")
+	UPROPERTY(BlueprintReadWrite, Category = "Quota")
 	float BonusRate = 0.05f;
 };
