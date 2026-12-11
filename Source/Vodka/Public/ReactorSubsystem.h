@@ -22,6 +22,9 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 	
 public:	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
+	bool canMeltDown = true;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	float nuclearWaste = 0.0f;
 	
 	UFUNCTION(BlueprintCallable, Category = "Reactor")

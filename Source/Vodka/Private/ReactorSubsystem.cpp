@@ -12,6 +12,7 @@ void UReactorSubsystem::TurbineRepaired()
 void UReactorSubsystem::ResetReactor()
 {
 	canFail = true;
+	canMeltDown = true;
 	controlFailureCounter = 0;
 	counter = 0;
 	feedwaterSupplyFailed = false;
@@ -107,7 +108,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	coreTemperature += (equilibriumTemperature - coreTemperature) * coreAlpha;
 	coreTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), coreTemperature);
 	
-	if (coreTemperature >= 1800.0f && !meltingDown)
+	if (coreTemperature >= 1800.0f && !meltingDown && canMeltDown)
 	{
 		meltingDown = true;
 		powerOutage = true;
