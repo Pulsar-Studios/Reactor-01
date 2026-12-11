@@ -45,7 +45,7 @@ void AVodkaGameMode::UpdateShift()
 	
 	if (CachedReactor)
 	{
-		CachedGameState->CurrentPower += CachedReactor->electricalOutput;
+		CachedGameState->CurrentPower += CachedReactor->electricalOutput / 120.0f;
 	}
 	
 	CachedGameState->TimeRemaining -= 1.0f;

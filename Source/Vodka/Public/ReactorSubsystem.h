@@ -21,7 +21,7 @@ class VODKA_API UReactorSubsystem : public UGameInstanceSubsystem, public FTicka
 	GENERATED_BODY()
 	
 public:	
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
 	float nuclearWaste = 0.0f;
 	
 	UFUNCTION(BlueprintCallable, Category = "Reactor")
@@ -75,19 +75,19 @@ public:
 	// Player-controlled
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
-	float controlRodWithdrawal = 0.4f;
+	float controlRodWithdrawal = 0.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
-	float coolantFlow = 0.7f;
+	float coolantFlow = 0.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
-	float condenserCoolingEffectiveness = 0.5f;
+	float condenserCoolingEffectiveness = 0.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
-	float feedwaterSupplyRateMultiplier = 0.5f;
+	float feedwaterSupplyRateMultiplier = 0.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor")
-	float turbineThrottle = 0.5f;
+	float turbineThrottle = 0.0f;
 	
 	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
 	FOnControlRodFailedSignature OnControlRodFailed;

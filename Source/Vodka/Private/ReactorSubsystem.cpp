@@ -104,7 +104,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	float rawTargetPower = 0.0f;
 	if (coreTemperature > 100.0f)
 	{
-		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed)) / 2;
+		rawTargetPower = (FMath::Pow(coreTemperature, 1.05f) * ((1.0f + turbineThrottle + (float)turbineEfficiency / 5) * !turbineFailed)) / 2 / (nuclearWaste * 4);
 		
 	}
 
@@ -138,6 +138,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				int num = FMath::RandRange(FMath::RoundToInt(turbineStress), 60);
 				if (num == 60) turbineFailed = true;
 				OnTurbineFailed.Broadcast();
+				turbineStress = 0.0f;
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Turbine Failed"));
 			break;
 			}
@@ -146,6 +147,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				if (coolantStress >= 70.0f) coolantFailed = true;
 				int num = FMath::RandRange(FMath::RoundToInt(coolantStress), 70);
 				if (num == 70) coolantFailed = true;
+				coolantStress = 0.0f;
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Coolant Failed"));
 				break;
 			}
@@ -154,6 +156,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				if (feedwaterSupplyStress >= 50.0f) feedwaterSupplyFailed = true;
 				int num = FMath::RandRange(FMath::RoundToInt(feedwaterSupplyStress), 50);
 				if (num == 50) feedwaterSupplyFailed = true;
+				feedwaterSupplyStress = 0.0f;
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Feedwater Failed"));
 				break;
 			}
@@ -162,6 +165,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				if (condenserCoolingStress >= 80.0f) condenserCoolingFailed = true;
 				int num = FMath::RandRange(FMath::RoundToInt(condenserCoolingStress), 80);
 				if (num == 80) condenserCoolingFailed = true;
+				condenserCoolingStress = 0.0f;
 				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Condenser Failed"));
 				break;
 			}
