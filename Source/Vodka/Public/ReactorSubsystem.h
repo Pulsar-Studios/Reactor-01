@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "Tickable.h"
+#include "VodkaGameStateBase.h"
 #include "ReactorSubsystem.generated.h"
 /**
  * 
@@ -104,6 +105,12 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Reactor|Events")
 	FMeltdownSignature OnMeltdown;
 	
+	UFUNCTION(BlueprintCallable, Category = "Reactor|Events")
+	void FailControlRod(FString letter, FString number);
+	
+	UFUNCTION(BlueprintCallable, Category = "Reactor|Events")
+	bool GetControlRod(FString letter, FString number);
+	
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Reactor|Events")
 	bool meltingDown = false;
 	
@@ -112,6 +119,7 @@ public:
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Reactor|Events")
 	bool powerOutage;
+	
 	
 	// Everything else
 private:
@@ -124,6 +132,8 @@ private:
 	float electricalResponseRate = 1.2f;
 	float controlFailureCounter = 0.0f;
 	float counter = 0.0f;
+	
+	AVodkaGameStateBase* gameState = nullptr;
 	
 	float turbineStress = 0.0f;
 	float coolantStress = 0.0f;
