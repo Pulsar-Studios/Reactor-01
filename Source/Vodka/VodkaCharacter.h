@@ -83,6 +83,9 @@ public:
 	AVodkaCharacter();
 	virtual void Tick(float DeltaTime) override;
 	
+	UPROPERTY(BlueprintReadWrite, Category = "Movement")
+	int MoveSpeedModifier = 1;
+	
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
 	FOnExitInteractSignature OnExitInteract;
 	

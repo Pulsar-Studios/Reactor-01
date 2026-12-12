@@ -16,4 +16,7 @@ class VODKA_API UShaderCompilation : public UBlueprintFunctionLibrary
 public:
 	UFUNCTION(BlueprintPure, Category = "Shaders")
 	static int32 GetRemainingShaderCompiles();
+	
+	UFUNCTION(BlueprintCallable, Category = "Shaders")
+	static void SetFast();
 };

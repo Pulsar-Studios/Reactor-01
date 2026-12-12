@@ -8,3 +8,8 @@ int32 UShaderCompilation::GetRemainingShaderCompiles()
 {
 	return FShaderPipelineCache::NumPrecompilesRemaining();
 }
+
+void UShaderCompilation::SetFast()
+{
+	FShaderPipelineCache::SetBatchMode(FShaderPipelineCache::BatchMode::Fast);
+}

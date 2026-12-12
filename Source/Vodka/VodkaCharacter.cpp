@@ -93,13 +93,13 @@ void AVodkaCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 void AVodkaCharacter::StartSprint()
 {
 	IsSprinting = true;
-	GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+	GetCharacterMovement()->MaxWalkSpeed = SprintSpeed * (1 + (MoveSpeedModifier * 0.1f));
 }
 
 void AVodkaCharacter::StopSprint()
 {
 	IsSprinting = false;
-	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed * (1 + (MoveSpeedModifier * 0.1f));
 }
 
 void AVodkaCharacter::MoveInput(const FInputActionValue& Value)
