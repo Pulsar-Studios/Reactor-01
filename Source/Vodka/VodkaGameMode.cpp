@@ -63,11 +63,13 @@ void AVodkaGameMode::EndShift()
 	
 	if (CachedGameState->CurrentPower >= CachedGameState->TargetQuota)
 	{
-		CachedGameState->CurrentDay++;
 		if (UGameInstance* GI = GetGameInstance())
 		{
-			GI->GetSubsystem<UEconomySubsystem>()->money += (CachedGameState->CurrentDay-1) * 20 + ((CachedGameState->CurrentPower - CachedGameState->TargetQuota) * CachedGameState->BonusRate);
+			GI->GetSubsystem<UEconomySubsystem>()->money += (CachedGameState->CurrentDay) * 40 + ((CachedGameState->CurrentPower - CachedGameState->TargetQuota) * CachedGameState->BonusRate);
+			FString str = FString::Printf(TEXT("Money made: %d"), GI->GetSubsystem<UEconomySubsystem>()->money);
+			FString str1 = FString::Printf(TEXT("Money made: %d"), GI->GetSubsystem<UEconomySubsystem>()->money);
 		}
+		CachedGameState->CurrentDay += 1;
 		OnQuotaMet();
 	}
 	else
