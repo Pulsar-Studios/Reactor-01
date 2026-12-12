@@ -3,6 +3,34 @@
 
 #include "ReactorSubsystem.h"
 
+#include "Kismet/GameplayStatics.h"
+
+
+void UReactorSubsystem::FailControlRod(FString letter, FString number)
+{
+	int32 L = FMath::Clamp(letter[0] - 'A', 0, 8);
+	int32 index = RowOffsets[L] + (number[0] - '0') - 1;
+		
+	
+	if (!controlRods[index])
+	{
+		FailControlRod();
+	}
+	
+	controlRods[index] = false;
+	
+	FString failed = FString::Printf(TEXT("%c%c"), letter[0], number[0]);
+
+	OnControlRodFailed.Broadcast(failed);
+}
+
+bool UReactorSubsystem::GetControlRod(FString letter, FString number)
+{
+	int32 L = FMath::Clamp(letter[0] - 'A', 0, 8);
+	int32 index = RowOffsets[L] + (number[0] - '0') - 1;
+	
+	return controlRods[index];
+}
 
 void UReactorSubsystem::TurbineRepaired()
 {
@@ -45,10 +73,13 @@ void UReactorSubsystem::ResetReactor()
 	coreTemperature = 25.0f;
 	
 	nuclearWaste = 0.0f;
+	
+	gameState = GetWorld()->GetGameState<AVodkaGameStateBase>();
 }
 
 void UReactorSubsystem::Tick(float DeltaTime)
 {
+	if (UGameplayStatics::GetCurrentLevelName(this, true) == "Lvl_GraphicsMenu") return;
 	if (DeltaTime <= 0.0f)
 	{
 		return;
@@ -144,7 +175,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		controlFailureCounter = 0.0f;
 	}
 	
-	if (counter >= 5.0f && canFail)
+	if (counter >= FMath::Clamp((7.0f - gameState->CurrentDay), 0, 9999) && canFail)
 	{
 		int toFail = FMath::RandRange(0, 3);
 
