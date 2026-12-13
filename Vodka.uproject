@@ -112,10 +112,6 @@
 			"Enabled": false
 		},
 		{
-			"Name": "Fab",
-			"Enabled": false
-		},
-		{
 			"Name": "MeshPainting",
 			"Enabled": false
 		},
@@ -175,11 +171,11 @@
 			"Enabled": false
 		},
 		{
-			"Name": "Water",
+			"Name": "ModelingToolsEditorMode",
 			"Enabled": true
 		},
 		{
-			"Name": "ModelingToolsEditorMode",
+			"Name": "Water",
 			"Enabled": true
 		}
 	]
