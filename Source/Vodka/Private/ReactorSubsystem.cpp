@@ -118,7 +118,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 
 	
 	float rawTargetTemp = (control)
-	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed * !meltingDown) * 400.0f)
+	- ((coolantFlow / 5 * !coolantFailed * !meltingDown) * 400.0f)
 	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed * !meltingDown)
 	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed * !meltingDown);
 	
@@ -128,7 +128,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	}
 	
 	rawTargetTemp = (control)
-	- ((coolantFlow + static_cast<float>(coolantEffectiveness) / 5 * !coolantFailed * !meltingDown) * 400.0f)
+	- ((coolantFlow * !coolantFailed * !meltingDown) * 400.0f)
 	- (feedwaterSupplyRateMultiplier * 200.0f * !feedwaterSupplyFailed * !meltingDown)
 	- (condenserCoolingEffectiveness * 150.0f * !condenserCoolingFailed * !meltingDown);
 
@@ -139,7 +139,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	coreTemperature += (equilibriumTemperature - coreTemperature) * coreAlpha;
 	coreTemperature = FMath::Max(FMath::Max(0.0f, ambientTemperature), coreTemperature);
 	
-	if (coreTemperature >= 1800.0f && !meltingDown && canMeltDown)
+	if (coreTemperature >= (1800.0f + (coolantEffectiveness * 100)) && !meltingDown && canMeltDown)
 	{
 		meltingDown = true;
 		powerOutage = true;
@@ -163,7 +163,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 	electricalOutput += (targetElectricalOutput - electricalOutput) * electricityAlpha;
 	electricalOutput = FMath::Clamp(electricalOutput, 0.0f, 99999);
 	
-	if (controlFailureCounter >= 25.0f && canFail)
+	if (controlFailureCounter >= (25.0f) && canFail)
 	{
 		int32 ControlRodFailure = FMath::RandRange(0, 9*static_cast<int>(controlRodWithdrawal) + equipmentReliability);
 		
@@ -175,7 +175,7 @@ void UReactorSubsystem::Tick(float DeltaTime)
 		controlFailureCounter = 0.0f;
 	}
 	
-	if (counter >= FMath::Clamp((7.0f - gameState->CurrentDay), 0, 9999) && canFail)
+	if (counter >= FMath::Clamp((7.0f - gameState->CurrentDay + equipmentReliability), 0, 9999) && canFail)
 	{
 		int toFail = FMath::RandRange(0, 3);
 
@@ -188,7 +188,6 @@ void UReactorSubsystem::Tick(float DeltaTime)
 				if (num == 60) turbineFailed = true;
 				OnTurbineFailed.Broadcast();
 				turbineStress = 0.0f;
-				// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Yellow, TEXT("Turbine Failed"));
 			break;
 			}
 		case 1:
